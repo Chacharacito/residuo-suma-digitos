@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+
+\newtheorem{proposicion}{Proposici\'on}
+
+\title{Descomposici\'on del residuo cuadr\'atico de la suma de d\'igitos en base $b$}
+\author{Juan Sebasti\'an Valencia Chara}
+\date{30/12/2026}
+
+\begin{document}
+\maketitle
+
+\begin{proposicion}
+Sean $b, n \in \mathbb{Z}$ con $b \ge 2$ y $n \ge 0$, y sea $N \in \mathbb{Z}_{\ge 0}$ con representaci\'on en base $b$
+\[
+N = \sum_{i=0}^{n} d_i b^i, \qquad d_i \in \{0, 1, \dots, b-1\}.
+\]
+Definamos la suma de d\'igitos $s_b(N) = \sum_{i=0}^{n} d_i$, el defecto cuadr\'atico por d\'igito $\varepsilon_{d_i} = d_i(b - 1 - d_i)$ y
+\[
+S = \sum_{i=0}^{n} b^{2i} = \frac{b^{2n+2} - 1}{b^2 - 1}, \qquad
+\varepsilon = \frac{1}{S} \sum_{0 \le i < j \le n} \bigl(d_i b^j - d_j b^i\bigr)^2.
+\]
+Entonces $\varepsilon \ge 0$, $\varepsilon_{d_i} \ge 0$ para todo $i \in \{0, \dots, n\}$, se cumple la cota
+\[
+s_b(N) \ge \frac{1}{b-1}\left(\frac{N^2}{S} + \varepsilon\right) \ge \frac{N^2}{(b-1)S},
+\]
+y el residuo total $E_{\mathrm{Total}} = \varepsilon + \sum_{i=0}^{n} \varepsilon_{d_i}$ satisface la identidad
+\[
+E_{\mathrm{Total}}
+= (b-1)\left(N - (b-1)\sum_{k=1}^{n} \left\lfloor \frac{N}{b^k} \right\rfloor\right)
+  - \frac{N^2(b^2 - 1)}{b^{2n+2} - 1},
+\]
+con la convenci\'on usual de que una suma vac\'ia vale $0$.
+\end{proposicion}
+
+\begin{proof}
+\textbf{1. Identidad de Lagrange y desigualdad de Cauchy--Schwarz.}
+Al desarrollar el cuadrado de $N = \sum_{i=0}^{n} d_i b^i$ se obtiene
+\begin{align*}
+S \sum_{i=0}^{n} d_i^2 - N^2
+&= \left(\sum_{i=0}^{n} d_i^2\right)\left(\sum_{j=0}^{n} b^{2j}\right)
+   - \left(\sum_{i=0}^{n} d_i b^i\right)\left(\sum_{j=0}^{n} d_j b^j\right) \\
+&= \sum_{0 \le i < j \le n} \bigl(d_i^2 b^{2j} + d_j^2 b^{2i} - 2 d_i d_j b^{i+j}\bigr)
+ = \sum_{0 \le i < j \le n} \bigl(d_i b^j - d_j b^i\bigr)^2.
+\end{align*}
+Como $b \ge 2$, se tiene $S \ge 1 > 0$. Dividiendo por $S$ resulta
+\[
+\sum_{i=0}^{n} d_i^2 = \frac{N^2}{S} + \varepsilon,
+\]
+donde $\varepsilon \ge 0$ por ser suma de cuadrados dividida entre $S > 0$. En particular, $\sum_{i=0}^{n} d_i^2 \ge N^2 / S$.
+
+\medskip
+\noindent\textbf{2. Suma geom\'etrica $S$.}
+Multiplicando $S = \sum_{i=0}^{n} b^{2i}$ por $b^2$ y restando,
+\[
+(b^2 - 1)S = \sum_{i=0}^{n} b^{2i+2} - \sum_{i=0}^{n} b^{2i} = b^{2n+2} - 1.
+\]
+Como $b \ge 2$, se cumple $b^2 - 1 \ge 3 \neq 0$, de modo que $S = \frac{b^{2n+2} - 1}{b^2 - 1}$.
+
+\medskip
+\noindent\textbf{3. Descomposici\'on por d\'igitos.}
+Para cada $i \in \{0, \dots, n\}$, como $0 \le d_i \le b - 1$, se tiene $\varepsilon_{d_i} = d_i(b - 1 - d_i) \ge 0$ y
+\[
+d_i^2 + \varepsilon_{d_i} = (b - 1) d_i.
+\]
+Sumando sobre $i = 0, \dots, n$ y sustituyendo $\sum_{i=0}^{n} d_i^2 = \frac{N^2}{S} + \varepsilon$,
+\[
+\frac{N^2}{S} + \varepsilon + \sum_{i=0}^{n} \varepsilon_{d_i} = (b - 1) s_b(N).
+\]
+Como $b - 1 \ge 1 > 0$, al dividir por $b - 1$ y poner $E_{\mathrm{Total}} = \varepsilon + \sum_{i=0}^{n} \varepsilon_{d_i}$ se obtiene
+\begin{equation}\label{eq:suma-residuo}
+s_b(N) = \frac{1}{b-1}\left(\frac{N^2}{S} + E_{\mathrm{Total}}\right).
+\end{equation}
+Puesto que $\varepsilon_{d_i} \ge 0$ y $\varepsilon \ge 0$, de \eqref{eq:suma-residuo} se sigue inmediatamente
+\[
+s_b(N) \ge \frac{1}{b-1}\left(\frac{N^2}{S} + \varepsilon\right) \ge \frac{N^2}{(b-1)S}.
+\]
+
+\medskip
+\noindent\textbf{4. Identidad de partes enteras.}
+Para todo $i \ge 1$, la suma telesc\'opica da
+\[
+b^i - 1 = \sum_{k=1}^{i} \bigl(b^k - b^{k-1}\bigr)
+        = (b - 1) \sum_{k=1}^{i} b^{k-1}
+        = (b - 1) \sum_{k=1}^{i} b^{i-k},
+\]
+donde en el \'ultimo paso se reindex\'o mediante $k \mapsto i + 1 - k$. Como $b^0 - 1 = 0$,
+\[
+N - s_b(N)
+= \sum_{i=0}^{n} d_i (b^i - 1)
+= \sum_{i=1}^{n} d_i (b - 1) \sum_{k=1}^{i} b^{i-k}
+= (b - 1) \sum_{k=1}^{n} \sum_{i=k}^{n} d_i b^{i-k},
+\]
+intercambiando el orden de suma sobre la regi\'on $1 \le k \le i \le n$.
+
+Ahora fijemos $k \in \{1, \dots, n\}$ y escribamos
+\[
+\frac{N}{b^k} = \sum_{i=k}^{n} d_i b^{i-k} + r_k,
+\qquad
+r_k = \sum_{i=0}^{k-1} \frac{d_i}{b^{k-i}}.
+\]
+La primera suma pertenece a $\mathbb{Z}$. Como $0 \le d_i \le b - 1$ y $b \ge 2$, se tiene $r_k \ge 0$ y, por suma telesc\'opica,
+\[
+r_k \le \sum_{i=0}^{k-1} \frac{b - 1}{b^{k-i}}
+    = \sum_{i=0}^{k-1} \left(\frac{1}{b^{k-i-1}} - \frac{1}{b^{k-i}}\right)
+    = 1 - \frac{1}{b^k} < 1.
+\]
+Al cumplirse $0 \le r_k < 1$, resulta $\left\lfloor \frac{N}{b^k} \right\rfloor = \sum_{i=k}^{n} d_i b^{i-k}$. Sustituyendo arriba,
+\begin{equation}\label{eq:suma-pisos}
+s_b(N) = N - (b - 1) \sum_{k=1}^{n} \left\lfloor \frac{N}{b^k} \right\rfloor.
+\end{equation}
+
+\medskip
+\noindent\textbf{5. Conclusi\'on.}
+Igualando \eqref{eq:suma-residuo} y \eqref{eq:suma-pisos}, multiplicando por $b - 1$ y sustituyendo $S = \frac{b^{2n+2} - 1}{b^2 - 1}$, se obtiene
+\[
+E_{\mathrm{Total}}
+= (b-1)\left(N - (b-1)\sum_{k=1}^{n} \left\lfloor \frac{N}{b^k} \right\rfloor\right)
+  - \frac{N^2(b^2 - 1)}{b^{2n+2} - 1}. \qedhere
+\]
+\end{proof}
+
+\section*{Ejemplo num\'erico: $N = 25$, $b = 10$}
+
+Con $n = 1$, los d\'igitos son $d_0 = 5$ y $d_1 = 2$, as\'i que $s_{10}(25) = 5 + 2 = 7$,
+\[
+\sum_{i=0}^{1} d_i^2 = 5^2 + 2^2 = 29, \qquad
+S = 1^2 + 10^2 = \frac{10^4 - 1}{10^2 - 1} = \frac{9999}{99} = 101.
+\]
+El residuo de Lagrange y la suma de defectos por d\'igito valen
+\[
+\varepsilon = \frac{(5 \cdot 10 - 2 \cdot 1)^2}{101} = \frac{2304}{101} \approx 22{,}81,
+\]
+\[
+\sum_{i=0}^{1} \varepsilon_{d_i} = 5(9 - 5) + 2(9 - 2) = 20 + 14 = 34.
+\]
+Por tanto, $E_{\mathrm{Total}} = \frac{2304}{101} + 34 = \frac{5738}{101} \approx 56{,}81$. Con $\left\lfloor 25 / 10 \right\rfloor = 2$, la identidad final cierra:
+\[
+9\bigl(25 - 9 \cdot 2\bigr) - \frac{25^2 \cdot 99}{9999}
+= 63 - \frac{625}{101}
+= \frac{5738}{101}
+= E_{\mathrm{Total}}.
+\]
+Adem\'as, $\frac{N^2}{(b - 1)S} = \frac{625}{909} \approx 0{,}69$, muy por debajo de $s_{10}(25) = 7$: casi todo queda en $E_{\mathrm{Total}} / 9 \approx 6{,}31$.
+
+\end{document}
