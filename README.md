@@ -44,7 +44,7 @@ El planteamiento nació al conectar la cota proyectiva de Cauchy-Schwarz con las
 
 | 1. Planteamiento vectorial y cota de Cauchy-Schwarz | 2. Cierre algebraico y serie geométrica |
 | :---: | :---: |
-| ![Planteamiento vectorial](pizarras/pizarra1.jpg) | ![Cierre algebraico](pizarras/pizarra5.jpg) |
+| ![Planteamiento vectorial](pizarras/pizarra-1.jpg) | ![Cierre algebraico](pizarras/pizarra-5.jpg) |
 
 ---
 
