@@ -1,4 +1,3 @@
-# residuo-suma-digitos
 # Descomposición del residuo cuadrático de la suma de dígitos en base $b$
 
 *Autor:* Juan Sebastián Valencia Chara  
@@ -45,7 +44,7 @@ El planteamiento nació al conectar la cota proyectiva de Cauchy-Schwarz con las
 
 | 1. Planteamiento vectorial y cota de Cauchy-Schwarz | 2. Cierre algebraico y serie geométrica |
 | :---: | :---: |
-| ![Planteamiento vectorial](pizarras/pizarra1.jpg) | ![Cierre algebraico](pizarras/pizarra2.jpg) |
+| ![Planteamiento vectorial](pizarras/pizarra1.jpg) | ![Cierre algebraico](pizarras/pizarra5.jpg) |
 
 ---
 
