@@ -7,6 +7,8 @@
 [![DOI](https://shields.io)](https://zenodo.org)
 [![LaTeX](https://shields.io)](https://latex-project.org)
 
+https://doi.org/10.5281/zenodo.25801311
+
 ---
 
 ## Resumen
@@ -57,6 +59,6 @@ bibtex
   title        = {Descomposición del residuo cuadrático de la suma de dígitos en base b},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.XXXXXXX},
+  doi          = {10.5281/zenodo.25801311},
   url          = {https://doi.org}
 }
